@@ -229,5 +229,7 @@ class ArchMIPSN32(ArchMIPS64):
     elf_tls = TLSArchInfo(1, 8, [], [0], [], 0x7000, 0x8000)
 
 
+register_arch([r"mips.*n32.*el|mips(64)?el.*n32"], 32, Endness.LE, ArchMIPSN32)
+register_arch([r"mips.*n32"], 32, Endness.ANY, ArchMIPSN32)
 register_arch([r".*mipsel.*|.*mips64el|.*mipsel64"], 64, Endness.LE, ArchMIPS64)
 register_arch([r".*mips64.*|.*mips.*"], 64, Endness.ANY, ArchMIPS64)
