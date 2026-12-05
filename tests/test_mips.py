@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import unittest
 
-from archinfo import ArchMIPS64, ArchMIPSN32
+from archinfo import ArchMIPS32, ArchMIPS64, ArchMIPSN32, arch_from_id
 from archinfo.arch import Endness
 
 try:
@@ -80,6 +80,28 @@ class TestArchMIPSN32(unittest.TestCase):
         arch = ArchMIPSN32(Endness.BE)
         assert arch.sizeof["long"] == 32
         assert arch.sizeof["long long"] == 64
+
+
+class TestArchMIPSN32Lookup(unittest.TestCase):
+    def test_arch_from_id(self):
+        for ident, endness in (
+            ("MIPSN32", Endness.BE),
+            ("mipsn32", Endness.BE),
+            ("mipsn32el", Endness.LE),
+            ("mips64el-linux-gnuabin32", Endness.LE),
+        ):
+            arch = arch_from_id(ident, bits=32)
+            assert type(arch) is ArchMIPSN32, ident
+            assert arch.memory_endness == endness, ident
+        assert type(arch_from_id("MIPSN32")) is ArchMIPSN32
+        assert arch_from_id("MIPSN32", "Iend_LE").memory_endness == Endness.LE
+
+    def test_other_mips_names_are_unchanged(self):
+        assert type(arch_from_id("MIPS32")) is ArchMIPS32
+        assert type(arch_from_id("mips")) is ArchMIPS32
+        assert arch_from_id("mipsel").memory_endness == Endness.LE
+        assert type(arch_from_id("MIPS64")) is ArchMIPS64
+        assert type(arch_from_id("mips64el")) is ArchMIPS64
 
 
 if __name__ == "__main__":

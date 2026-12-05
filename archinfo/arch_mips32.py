@@ -284,4 +284,5 @@ class ArchMIPS32(Arch):
 
 
 register_arch([r"mipsel|mipsle"], 32, Endness.LE, ArchMIPS32)
-register_arch([r".*mips.*"], 32, "any", ArchMIPS32)
+# The n32 ABI has its own architecture
+register_arch([r"^(?!.*n32).*mips.*"], 32, "any", ArchMIPS32)
