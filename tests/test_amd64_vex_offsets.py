@@ -19,7 +19,7 @@ from archinfo import ArchAMD64
 @pytest.mark.skipif(pyvex is None, reason="pyvex is not installed")
 def test_all_registers_resolve_to_real_vex_offsets():
     arch = ArchAMD64()
-    synthetic_base = max(pyvex.vex_ffi.guest_offsets.values()) + arch.bits
+    synthetic_base = max(pyvex.pvc.guest_offsets.values()) + arch.bits
     bad = [reg.name for reg in arch.register_list if reg.vex_offset is None or reg.vex_offset >= synthetic_base]
     assert not bad, f"registers fell back to synthetic VEX offsets: {bad}"
 
@@ -27,7 +27,7 @@ def test_all_registers_resolve_to_real_vex_offsets():
 @pytest.mark.skipif(pyvex is None, reason="pyvex is not installed")
 def test_key_registers_match_pyvex_guest_offsets():
     arch = ArchAMD64()
-    offsets = pyvex.vex_ffi.guest_offsets
+    offsets = pyvex.pvc.guest_offsets
     for name in ["rax", "rip", "sseround", "zmm0", "zmm31", "k0", "k7", "ftop", "fpround", "gs"]:
         vex_name = {"gs": "gs_const"}.get(name, name)
         assert arch.registers[name][0] == offsets[("amd64", vex_name)], name
