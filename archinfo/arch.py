@@ -204,7 +204,7 @@ class Arch:
                 self.nop_instruction = reverse_ends(self.nop_instruction)
 
         if self.register_list and _pyvex is not None:
-            (_, _), max_offset = max(_pyvex.vex_ffi.guest_offsets.items(), key=lambda x: x[1])
+            (_, _), max_offset = max(_pyvex.pvc.guest_offsets.items(), key=lambda x: x[1])
             max_offset += self.bits
             # Register collections
             if isinstance(self.vex_arch, str):
@@ -213,7 +213,7 @@ class Arch:
                     if r.vex_offset is None:
                         for name in (r.vex_name, r.name) + r.alias_names:
                             try:
-                                r.vex_offset = _pyvex.vex_ffi.guest_offsets[(va, name)]
+                                r.vex_offset = _pyvex.pvc.guest_offsets[(va, name)]
                             except KeyError:
                                 r.vex_offset = max_offset
                                 max_offset += r.size
