@@ -50,8 +50,8 @@ class ArchS390X(Arch):
     triplet = "s390x-linux-gnu"
     linux_name = "s390"  # arch/s390
     max_inst_bytes = 6
-    ret_offset = RegisterOffset(584)  # offsetof(VexGuestS390XState, guest_r2)
-    syscall_num_offset = 576  # offsetof(VexGuestS390XState, guest_r1)
+    ret_offset = RegisterOffset(592)  # offsetof(VexGuestS390XState, guest_r2)
+    syscall_num_offset = 584  # offsetof(VexGuestS390XState, guest_r1)
     call_pushes_ret = False
     stack_change = -8
     initial_sp = 0x40000000000

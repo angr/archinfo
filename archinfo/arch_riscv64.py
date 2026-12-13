@@ -40,7 +40,7 @@ class ArchRISCV64(Arch):
     linux_name = "riscv64"
     triplet = "riscv64-linux-gnu"
     max_inst_bytes = 4
-    ret_offset = RegisterOffset(4)
+    ret_offset = RegisterOffset(96)  # offsetof(VexGuestRISCV64State, guest_x10)
     vex_conditional_helpers = True
     syscall_num_offset = 152
     call_pushes_ret = False
