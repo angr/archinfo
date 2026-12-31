@@ -8,15 +8,18 @@ from archinfo.arch import Endness, all_arches
 
 # Arch.triplet is substituted into the directory names library_search_path builds, and cle
 # searches those for a target's shared libraries, so it has to be the multiarch tuple for the
-# architecture reporting it. Seven pairs are left unpinned. ArchAArch64, ArchARM and
-# ArchARMHF at big-endian, ArchPPC32 at little-endian and ArchRISCV64 at big-endian each
-# report the tuple of the opposite endness, and ArchARMCortexM at either endness reports
-# arm-none-eabi, a bare-metal triplet rather than a multiarch tuple. What those should
-# report instead is a wider question than this file settles.
+# architecture reporting it. Four pairs are left unpinned. ArchPPC32 at little-endian
+# and ArchRISCV64 at big-endian each report the tuple of the opposite endness, and
+# ArchARMCortexM at either endness reports arm-none-eabi, a bare-metal triplet rather
+# than a multiarch tuple. What those should report instead is a wider question than
+# this file settles.
 EXPECTED = {
+    ("ArchAArch64", Endness.BE): "aarch64_be-linux-gnu",
     ("ArchAArch64", Endness.LE): "aarch64-linux-gnu",
     ("ArchAMD64", Endness.LE): "x86_64-linux-gnu",
+    ("ArchARM", Endness.BE): "armeb-linux-gnueabihf",
     ("ArchARMEL", Endness.LE): "arm-linux-gnueabi",
+    ("ArchARMHF", Endness.BE): "armeb-linux-gnueabihf",
     ("ArchARMHF", Endness.LE): "arm-linux-gnueabihf",
     ("ArchMIPS32", Endness.BE): "mips-linux-gnu",
     ("ArchMIPS32", Endness.LE): "mipsel-linux-gnu",

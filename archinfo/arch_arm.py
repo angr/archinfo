@@ -57,6 +57,8 @@ class ArchARM(Arch):
             self.pcode_id = "ARM:LE:32:v7"
         else:
             self.pcode_id = "ARM:BE:32:v7"
+            # Keep the float ABI and leave bare-metal targets such as Cortex-M alone.
+            self.triplet = self.triplet.replace("arm-linux-", "armeb-linux-", 1)
 
         super().__init__(endness, instruction_endness=instruction_endness)
         if endness == Endness.BE:
