@@ -23,6 +23,7 @@ class ArchAArch64(Arch):
     def __init__(self, endness=Endness.LE):
         super().__init__(endness)
         if endness == Endness.BE:
+            self.triplet = "aarch64_be-linux-gnu"
             self.pcode_id = "AARCH64:BE:64:v8A"
             self.ida_processor = "armb"
             self.function_prologs = set()
